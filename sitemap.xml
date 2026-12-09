@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Solo páginas indexables. Quedan fuera, por llevar "noindex":
+  sesiones-online/, aviso-legal/ y privacidad/.
+  Si se añade una página pública nueva, inclúyela aquí.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://comercongusto.netlify.app/</loc>
+  </url>
+  <url>
+    <loc>https://comercongusto.netlify.app/contacto/</loc>
+  </url>
+</urlset>

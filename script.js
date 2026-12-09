@@ -1,11 +1,3 @@
-const instagramLink = document.querySelector('a[href*="instagram.com"]');
-
-if (instagramLink) {
-  instagramLink.addEventListener("click", () => {
-    console.log("Usuario visitó el Instagram");
-  });
-}
-
 /* =====================================================
    MENÚ MÓVIL ACCESIBLE
    ===================================================== */
@@ -24,6 +16,8 @@ function abrirMenu() {
   botonMenu.setAttribute("aria-expanded", "true");
   botonMenu.setAttribute("aria-label", "Cerrar menú");
   menuPrincipal.classList.add("abierta");
+  /* Con el menú a pantalla completa, el fondo no se desplaza */
+  document.documentElement.classList.add("menu-abierto");
 
   /* Llevamos el foco al primer enlace del menú */
   const primerEnlace = menuPrincipal.querySelector("a");
@@ -36,6 +30,7 @@ function cerrarMenu({ devolverFoco = false } = {}) {
   botonMenu.setAttribute("aria-expanded", "false");
   botonMenu.setAttribute("aria-label", "Abrir menú");
   menuPrincipal.classList.remove("abierta");
+  document.documentElement.classList.remove("menu-abierto");
 
   if (devolverFoco) {
     botonMenu.focus();
@@ -91,6 +86,66 @@ if (cabecera && botonMenu && menuPrincipal) {
       cerrarMenu();
     }
   });
+}
+
+/* =====================================================
+   «SOLICITAR CITA» EN LA PROPIA PÁGINA DE CONTACTO
+   Lleva al formulario sin saltos bruscos y le da el foco, para que
+   el lector de pantalla anuncie «Formulario de contacto» y el
+   tabulador continúe por el primer campo.
+   ===================================================== */
+
+const formularioDestino = document.querySelector("form#formulario");
+
+if (formularioDestino) {
+  formularioDestino.setAttribute("tabindex", "-1");
+
+  const enfocarFormulario = () => {
+    formularioDestino.focus({ preventScroll: true });
+  };
+
+  const bordeCabecera = () => (cabecera ? cabecera.getBoundingClientRect().bottom : 0);
+
+  document.addEventListener("click", (evento) => {
+    const enlace = evento.target.closest('a[href="#formulario"]');
+    if (!enlace) {
+      return;
+    }
+
+    evento.preventDefault();
+
+    /* Solo se desplaza si el formulario no empieza ya justo bajo la
+       cabecera (en escritorio, donde está a la vista desde el inicio) */
+    const arriba = formularioDestino.getBoundingClientRect().top;
+    const borde = bordeCabecera();
+    if (arriba < borde || arriba > borde + 120) {
+      const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      formularioDestino.scrollIntoView({ behavior: reducir ? "auto" : "smooth", block: "start" });
+    }
+
+    enfocarFormulario();
+    if (location.hash !== "#formulario") {
+      history.pushState(null, "", "#formulario");
+    }
+  });
+
+  /* Llegada desde otra página con …/contacto/#formulario */
+  /* Tras cargar fuentes e iconos la altura puede cambiar: se recoloca
+     el formulario bajo la cabecera antes de darle el foco */
+  if (location.hash === "#formulario") {
+    window.addEventListener(
+      "load",
+      () => {
+        const arriba = formularioDestino.getBoundingClientRect().top;
+        const borde = bordeCabecera();
+        if (arriba < borde || arriba > borde + 120) {
+          formularioDestino.scrollIntoView({ block: "start" });
+        }
+        enfocarFormulario();
+      },
+      { once: true }
+    );
+  }
 }
 
 /* =====================================================
@@ -174,7 +229,7 @@ const publicacionesBlog = [
       "Observar cómo come una persona ayuda a detectar cambios importantes. La tos frecuente, los atragantamientos, una voz húmeda o el cansancio durante las comidas merecen atención.",
       "Ante estas señales, una valoración profesional permite conocer la causa y adaptar la alimentación de forma segura.",
     ],
-    imagen: "images/web/comida2-800.webp", // original: images/comida2.jpg
+    imagen: "images/web/comida2-800.webp", // original archivado en docs-internos/recursos-historicos/images/comida2.jpg
   },
   {
     tipo: "video",
@@ -183,7 +238,7 @@ const publicacionesBlog = [
     resumen:
       "Un recurso visual con ideas para cuidar la textura, la presentación y el disfrute al comer.",
     enlace: "https://www.instagram.com/p/DXj73BJIwM6/",
-    imagen: "images/web/comida1-800.webp", // original: images/comida1.jpg
+    imagen: "images/web/comida1-800.webp", // original archivado en docs-internos/recursos-historicos/images/comida1.jpg
   },
   {
     tipo: "nota",
@@ -262,8 +317,6 @@ function crearEntradaBlog(publicacion, indice) {
             ${esVideo ? "Vídeo" : "Nota"}
           </span>
 
-          <span aria-hidden="true">·</span>
-
           <time datetime="${publicacion.fecha}">
             ${formatoFecha.format(new Date(publicacion.fecha))}
           </time>
@@ -315,6 +368,124 @@ function mostrarPublicaciones(filtro = "todos") {
       crearEntradaBlog(publicacion, publicacion.indice),
     )
     .join("");
+
+  contenedorBlog.scrollLeft = 0;
+  prepararCarrusel();
+}
+
+/* =====================================================
+   CARRUSEL DEL BLOG (móvil y tableta)
+   Botones anterior/siguiente e indicadores. Solo se muestran
+   si las entradas no caben; nunca avanza solo.
+   ===================================================== */
+
+const controlesBlog = document.querySelector(".controles-blog");
+const puntosBlog = document.querySelector(".puntos-blog");
+const posicionBlog = document.querySelector(".posicion-blog");
+const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+let textoPosicionAnterior = "";
+
+function tarjetasBlog() {
+  return contenedorBlog ? [...contenedorBlog.children] : [];
+}
+
+function actualizarCarrusel() {
+  if (!contenedorBlog || !controlesBlog) {
+    return;
+  }
+
+  const tarjetas = tarjetasBlog();
+  const desborda = contenedorBlog.scrollWidth > contenedorBlog.clientWidth + 2;
+  controlesBlog.hidden = !desborda;
+
+  if (!desborda) {
+    return;
+  }
+
+  /* Tarjetas visibles al menos en un 60 % */
+  const caja = contenedorBlog.getBoundingClientRect();
+  const visibles = tarjetas.map((tarjeta) => {
+    const r = tarjeta.getBoundingClientRect();
+    const ancho = Math.min(r.right, caja.right) - Math.max(r.left, caja.left);
+    return ancho / r.width >= 0.6;
+  });
+
+  [...puntosBlog.children].forEach((punto, i) => {
+    punto.classList.toggle("activo", visibles[i]);
+  });
+
+  const maximo = contenedorBlog.scrollWidth - contenedorBlog.clientWidth;
+  const [anterior, siguiente] = controlesBlog.querySelectorAll(".control-blog");
+  anterior.setAttribute("aria-disabled", String(contenedorBlog.scrollLeft <= 2));
+  siguiente.setAttribute("aria-disabled", String(contenedorBlog.scrollLeft >= maximo - 2));
+
+  const indices = visibles.flatMap((v, i) => (v ? [i + 1] : []));
+  const texto = indices.length
+    ? `Mostrando ${indices.length > 1 ? `${indices[0]}–${indices.at(-1)}` : indices[0]} de ${tarjetas.length} publicaciones`
+    : "";
+
+  /* Solo se anuncia cuando cambia, no en cada fotograma del desplazamiento */
+  if (texto !== textoPosicionAnterior) {
+    posicionBlog.textContent = texto;
+    textoPosicionAnterior = texto;
+  }
+}
+
+function prepararCarrusel() {
+  if (!puntosBlog) {
+    return;
+  }
+
+  puntosBlog.innerHTML = tarjetasBlog()
+    .map(() => '<span class="punto-blog"></span>')
+    .join("");
+  textoPosicionAnterior = "";
+  actualizarCarrusel();
+}
+
+if (contenedorBlog && controlesBlog) {
+  let fotogramaPendiente = false;
+
+  contenedorBlog.addEventListener(
+    "scroll",
+    () => {
+      if (fotogramaPendiente) {
+        return;
+      }
+      fotogramaPendiente = true;
+      requestAnimationFrame(() => {
+        fotogramaPendiente = false;
+        actualizarCarrusel();
+      });
+    },
+    { passive: true },
+  );
+
+  controlesBlog.addEventListener("click", (evento) => {
+    const boton = evento.target.closest(".control-blog");
+
+    if (!boton || boton.getAttribute("aria-disabled") === "true") {
+      return;
+    }
+
+    const primera = contenedorBlog.firstElementChild;
+    if (!primera) {
+      return;
+    }
+
+    const separacion = parseFloat(getComputedStyle(contenedorBlog).columnGap) || 0;
+
+    contenedorBlog.scrollBy({
+      left: Number(boton.dataset.direccion) * (primera.offsetWidth + separacion),
+      behavior: movimientoReducido.matches ? "auto" : "smooth",
+    });
+  });
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(actualizarCarrusel).observe(contenedorBlog);
+  } else {
+    window.addEventListener("resize", actualizarCarrusel);
+  }
 }
 
 /*
