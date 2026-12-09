@@ -112,78 +112,40 @@
             <li><a href="./" aria-current="page">Contacto</a></li>
           </ul>
 
-          <a
-            href="https://www.doctoralia.es/z/yGJDPR"
-            class="boton-principal boton-cita"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pedir cita<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+          <a href="#formulario" class="boton-principal boton-cita">
+            Solicitar cita
           </a>
+
+          <!-- Accesos rápidos: solo se muestran dentro del menú móvil -->
+          <ul class="contacto-rapido" aria-label="Contacto rápido">
+            <li>
+              <a href="https://wa.me/34611959825" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+34611959825">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                611 95 98 25
+              </a>
+            </li>
+          </ul>
         </nav>
       </div>
     </header>
 
     <main id="contenido" tabindex="-1">
       <!-- CONTACTO -->
-      <section class="seccion seccion-crema pagina-contacto" aria-labelledby="titulo-contacto">
+      <section class="seccion seccion-crema pagina-contacto fondo-organico" aria-labelledby="titulo-contacto">
         <div class="contenedor contacto-grid">
-          <div class="contacto-info">
+          <div class="contacto-encabezado">
             <p class="etiqueta-seccion">Contacto</p>
             <h1 id="titulo-contacto">Solicita información o agenda tu cita.</h1>
             <p>
               Si necesitas orientación o quieres concertar una cita, puedes
               contactar mediante el formulario, teléfono, correo o WhatsApp.
             </p>
-
-            <ul class="lista-contacto">
-              <li>
-                <a href="mailto:rebecaramos.logopeda@gmail.com">
-                  <span class="circulo-icono" aria-hidden="true">
-                    <i class="fa-solid fa-envelope"></i>
-                  </span>
-                  <span>rebecaramos.logopeda@gmail.com</span>
-                </a>
-              </li>
-
-              <li>
-                <a href="tel:+34611959825">
-                  <span class="circulo-icono" aria-hidden="true">
-                    <i class="fa-solid fa-phone"></i>
-                  </span>
-                  <span>611 95 98 25</span>
-                </a>
-              </li>
-
-              <li>
-                <span class="circulo-icono" aria-hidden="true">
-                  <i class="fa-solid fa-location-dot"></i>
-                </span>
-                <span>Telde · Las Palmas</span>
-              </li>
-            </ul>
-
-            <div class="acciones-contacto">
-              <a
-                href="https://wa.me/34611959825"
-                class="boton-principal"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                Escribir por WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
-              </a>
-
-              <a
-                href="https://www.instagram.com/comercon_gusto/"
-                class="boton-secundario"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                Instagram<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
-              </a>
-            </div>
           </div>
 
           <form
@@ -193,7 +155,10 @@
             data-netlify="true"
             data-netlify-honeypot="bot-field"
             class="formulario-contacto"
+            aria-labelledby="titulo-formulario"
           >
+            <h2 id="titulo-formulario" class="titulo-formulario">Formulario de contacto</h2>
+
             <input type="hidden" name="form-name" value="contacto" />
 
             <p class="campo-oculto">
@@ -258,13 +223,13 @@
             <div class="aviso-datos">
               <p class="aviso-datos-titulo">Información básica sobre protección de datos</p>
               <ul>
-                <li><strong>Responsable:</strong> [PENDIENTE: titular del tratamiento].</li>
+                <li><strong>Responsable:</strong> <mark class="pendiente">[PENDIENTE: titular del tratamiento]</mark>.</li>
                 <li><strong>Finalidad:</strong> responder a la consulta que envías con este formulario.</li>
-                <li><strong>Base jurídica:</strong> [PENDIENTE: a determinar por un profesional de protección de datos].</li>
+                <li><strong>Base jurídica:</strong> <mark class="pendiente">[PENDIENTE: a determinar por un profesional de protección de datos]</mark>.</li>
                 <li>
                   <strong>Destinatarios:</strong> los mensajes se reciben a través de
                   Netlify, proveedor de alojamiento de esta web y del formulario.
-                  [PENDIENTE: confirmar su condición de encargado del tratamiento y las transferencias internacionales].
+                  <mark class="pendiente">[PENDIENTE: confirmar su condición de encargado del tratamiento y las transferencias internacionales]</mark>.
                 </li>
                 <li>
                   <strong>Derechos:</strong> puedes ejercer tus derechos de acceso,
@@ -286,6 +251,65 @@
               aria-live="polite"
             ></p>
           </form>
+
+          <!-- Vías alternativas: en móvil y tableta, después del formulario -->
+          <div class="contacto-vias">
+            <h2 id="titulo-vias" class="titulo-vias">Otras formas de contacto</h2>
+
+            <ul class="lista-contacto">
+              <li>
+                <a href="mailto:rebecaramos.logopeda@gmail.com">
+                  <span class="circulo-icono" aria-hidden="true">
+                    <i class="fa-solid fa-envelope"></i>
+                  </span>
+                  <span>rebecaramos.logopeda@gmail.com</span>
+                </a>
+              </li>
+
+              <li>
+                <a href="tel:+34611959825">
+                  <span class="circulo-icono" aria-hidden="true">
+                    <i class="fa-solid fa-phone"></i>
+                  </span>
+                  <span>611 95 98 25</span>
+                </a>
+              </li>
+
+              <li>
+                <span class="circulo-icono" aria-hidden="true">
+                  <i class="fa-solid fa-location-dot"></i>
+                </span>
+                <span>Telde · Las Palmas</span>
+              </li>
+            </ul>
+
+            <div class="acciones-contacto">
+              <a
+                href="https://wa.me/34611959825"
+                class="boton-secundario"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                Escribir por WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+
+            <p class="enlace-alternativo">
+              También puedes reservar tu cita en
+              <a href="https://www.doctoralia.es/z/yGJDPR" target="_blank" rel="noopener noreferrer">
+                Doctoralia<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </p>
+
+            <!-- Instagram, con menos peso que las vías principales -->
+            <p class="enlace-red">
+              <a href="https://www.instagram.com/comercon_gusto/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                Instagram · @comercon_gusto<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </p>
+          </div>
         </div>
       </section>
     </main>
@@ -324,6 +348,12 @@
           <h2 class="titulo-footer">Contacto</h2>
           <ul class="footer-enlaces footer-contacto">
             <li>
+              <a href="tel:+34611959825">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                611 95 98 25
+              </a>
+            </li>
+            <li>
               <a href="mailto:rebecaramos.logopeda@gmail.com">
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                 Email
@@ -341,7 +371,7 @@
             </li>
             <li>
               <a
-                href="https://www.doctoralia.es/rebeca-ramos-carballo/logopeda/santa-brigida"
+                href="https://www.doctoralia.es/z/yGJDPR"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -357,34 +387,6 @@
               >
                 <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                 Instagram<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
-              </a>
-            </li>
-          </ul>
-
-          <ul class="iconos-sociales" aria-label="Redes sociales y contacto">
-            <li>
-              <a
-                href="https://www.instagram.com/comercon_gusto/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram (se abre en una pestaña nueva)"
-              >
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-              </a>
-            </li>
-            <li>
-              <a href="tel:+34611959825" aria-label="Llamar por teléfono">
-                <i class="fa-solid fa-phone" aria-hidden="true"></i>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.doctoralia.es/rebeca-ramos-carballo/logopeda/santa-brigida"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Doctoralia (se abre en una pestaña nueva)"
-              >
-                <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
               </a>
             </li>
           </ul>

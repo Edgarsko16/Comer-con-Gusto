@@ -117,25 +117,39 @@
             <li><a href="contacto/">Contacto</a></li>
           </ul>
 
-          <a
-            href="https://www.doctoralia.es/z/yGJDPR"
-            class="boton-principal boton-cita"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pedir cita<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+          <a href="contacto/#formulario" class="boton-principal boton-cita">
+            Solicitar cita
           </a>
+
+          <!-- Accesos rápidos: solo se muestran dentro del menú móvil -->
+          <ul class="contacto-rapido" aria-label="Contacto rápido">
+            <li>
+              <a href="https://wa.me/34611959825" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+34611959825">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                611 95 98 25
+              </a>
+            </li>
+          </ul>
         </nav>
       </div>
     </header>
 
     <main id="contenido" tabindex="-1">
       <!-- PORTADA -->
-      <section id="inicio" class="portada" aria-labelledby="titulo-portada">
+      <section id="inicio" class="portada fondo-organico fondo-organico--suave" aria-labelledby="titulo-portada">
         <div class="contenedor contenido-portada">
           <div class="texto-portada">
             <p class="etiqueta-seccion">Logopeda especialista en la rehabilitación de la disfagia</p>
-            <h1 id="titulo-portada">Comer con seguridad para una mejor calidad de vida</h1>
+            <h1 id="titulo-portada">
+              <span class="titular-linea">Comer con <span class="resalte">seguridad</span></span>
+              para una mejor calidad de vida
+            </h1>
 
             <p class="texto-destacado">
               La llegada del diagnóstico de disfagia no supone rechazar una alimentación placentera:
@@ -143,8 +157,9 @@
             </p>
 
             <div class="acciones-portada">
-              <a href="contacto/" class="boton-principal">
-                Solicitar información
+              <a href="contacto/#formulario" class="boton-principal boton-con-flecha">
+                Solicitar cita
+                <span class="flecha" aria-hidden="true">→</span>
               </a>
               <a
                 href="https://wa.me/34611959825"
@@ -156,6 +171,13 @@
                 WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
               </a>
             </div>
+
+            <p class="enlace-alternativo">
+              También puedes reservar tu cita en
+              <a href="https://www.doctoralia.es/z/yGJDPR" target="_blank" rel="noopener noreferrer">
+                Doctoralia<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </p>
           </div>
 
           <div class="imagen-portada">
@@ -175,7 +197,7 @@
               />
             </picture>
             <svg class="sonrisa-portada" viewBox="0 0 240 60" aria-hidden="true" focusable="false">
-              <path d="M8 10 Q120 90 232 10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+              <path d="M8 10 Q120 90 232 10" pathLength="1" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
             </svg>
           </div>
         </div>
@@ -219,11 +241,14 @@
           </div>
 
           <div class="bloque-contenido">
-            <p class="etiqueta-seccion">Sobre mí</p>
-            <h2 id="titulo-sobre-mi">
-              Una mirada especializada para un problema que cambia tu día a día.
-            </h2>
+            <div class="sobre-mi-titular">
+              <p class="etiqueta-seccion">Sobre mí</p>
+              <h2 id="titulo-sobre-mi">
+                Una mirada especializada para un problema que cambia tu día a día.
+              </h2>
+            </div>
 
+            <div class="sobre-mi-texto">
             <p>
               <strong>Comer con Gusto</strong> nace de una reflexión personal y profesional: la disfagia no solo afecta a la salud física, sino también a la emocional y social.
             </p>
@@ -240,7 +265,47 @@
                 mesa con confianza.
               </p>
             </blockquote>
+            </div>
           </div>
+        </div>
+
+        <!--
+          TRAYECTORIA · CONTENIDO PROVISIONAL
+          Maqueta a la espera de los datos de Rebeca. No inventar titulaciones,
+          acreditaciones ni experiencia. Mientras quede la marca de pendiente entre
+          corchetes, la compilación de Netlify se detiene (ver netlify.toml).
+        -->
+        <div class="contenedor trayectoria">
+          <div class="trayectoria-encabezado">
+            <h3 id="titulo-trayectoria" class="titulo-trayectoria">Trayectoria</h3>
+            <p class="aviso-provisional">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+              Contenido provisional: pendiente de los datos de Rebeca.
+            </p>
+          </div>
+
+          <ol class="lista-trayectoria" aria-labelledby="titulo-trayectoria">
+            <li>
+              <span class="numero-trayectoria" aria-hidden="true">01</span>
+              <h4>Formación académica</h4>
+              <p><mark class="pendiente">[PENDIENTE: formación académica]</mark></p>
+            </li>
+            <li>
+              <span class="numero-trayectoria" aria-hidden="true">02</span>
+              <h4>Trayectoria profesional</h4>
+              <p><mark class="pendiente">[PENDIENTE: trayectoria profesional]</mark></p>
+            </li>
+            <li>
+              <span class="numero-trayectoria" aria-hidden="true">03</span>
+              <h4>Especialización</h4>
+              <p><mark class="pendiente">[PENDIENTE: especialización]</mark></p>
+            </li>
+            <li>
+              <span class="numero-trayectoria" aria-hidden="true">04</span>
+              <h4>Experiencia profesional</h4>
+              <p><mark class="pendiente">[PENDIENTE: experiencia profesional]</mark></p>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -313,63 +378,79 @@
       </section>
 
       <!-- SERVICIOS -->
-      <section id="servicios" class="seccion seccion-blanca seccion-separada" aria-labelledby="titulo-servicios">
-        <div class="contenedor encabezado-seccion">
-          <p class="etiqueta-seccion">Servicios</p>
-          <h2 id="titulo-servicios">
-            Intervención centrada en la seguridad, la autonomía y el disfrute.
-          </h2>
+      <section id="servicios" class="seccion seccion-crema fondo-organico fondo-organico--luz servicios-con-forma" aria-labelledby="titulo-servicios">
+        <div class="contenedor servicios-grid">
+          <div class="servicios-encabezado">
+            <p class="etiqueta-seccion">Servicios</p>
+            <h2 id="titulo-servicios">
+              Intervención centrada en la seguridad, la autonomía y el disfrute.
+            </h2>
+
+            <figure class="imagen-servicios">
+              <picture>
+                <source type="image/webp" srcset="images/web/platos-texturas-1000.webp" />
+                <img
+                  src="images/platos-texturas.png"
+                  alt="Cuatro platos con el mismo menú en distintas texturas: entero, troceado, humectado y turmix"
+                  width="1000"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </figure>
+          </div>
+
+          <ul class="lista-servicios">
+            <li class="servicio">
+              <span class="circulo-icono" aria-hidden="true">
+                <i class="fa-solid fa-stethoscope"></i>
+              </span>
+              <h3>Evaluación de la deglución</h3>
+              <p>
+                Valoración clínica y funcional para entender qué ocurre y qué
+                necesita cada caso.
+              </p>
+            </li>
+
+            <li class="servicio">
+              <span class="circulo-icono" aria-hidden="true">
+                <i class="fa-solid fa-utensils"></i>
+              </span>
+              <h3>Adaptación de texturas</h3>
+              <p>
+                Recomendaciones para comer y beber de forma más segura sin perder
+                apetito.
+              </p>
+            </li>
+
+            <li class="servicio">
+              <span class="circulo-icono" aria-hidden="true">
+                <i class="fa-solid fa-comment-medical"></i>
+              </span>
+              <h3>Ejercicios terapéuticos</h3>
+              <p>
+                Trabajo de musculatura orofacial y estrategias de deglución según
+                objetivos.
+              </p>
+            </li>
+
+            <li class="servicio">
+              <span class="circulo-icono" aria-hidden="true">
+                <i class="fa-solid fa-user-group"></i>
+              </span>
+              <h3>Asesoramiento familiar</h3>
+              <p>
+                Pautas claras para cuidadores, familiares y entorno cercano del
+                paciente.
+              </p>
+            </li>
+          </ul>
         </div>
-
-        <ul class="contenedor rejilla-servicios">
-          <li class="tarjeta-servicio">
-            <span class="circulo-icono" aria-hidden="true">
-              <i class="fa-solid fa-stethoscope"></i>
-            </span>
-            <h3>Evaluación de la deglución</h3>
-            <p>
-              Valoración clínica y funcional para entender qué ocurre y qué
-              necesita cada caso.
-            </p>
-          </li>
-
-          <li class="tarjeta-servicio">
-            <span class="circulo-icono" aria-hidden="true">
-              <i class="fa-solid fa-utensils"></i>
-            </span>
-            <h3>Adaptación de texturas</h3>
-            <p>
-              Recomendaciones para comer y beber de forma más segura sin perder
-              apetito.
-            </p>
-          </li>
-
-          <li class="tarjeta-servicio">
-            <span class="circulo-icono" aria-hidden="true">
-              <i class="fa-solid fa-dumbbell"></i>
-            </span>
-            <h3>Ejercicios terapéuticos</h3>
-            <p>
-              Trabajo de musculatura orofacial y estrategias de deglución según
-              objetivos.
-            </p>
-          </li>
-
-          <li class="tarjeta-servicio">
-            <span class="circulo-icono" aria-hidden="true">
-              <i class="fa-solid fa-user-group"></i>
-            </span>
-            <h3>Asesoramiento familiar</h3>
-            <p>
-              Pautas claras para cuidadores, familiares y entorno cercano del
-              paciente.
-            </p>
-          </li>
-        </ul>
       </section>
 
       <!-- CÓMO TRABAJO -->
-      <section id="proceso" class="seccion seccion-crema" aria-labelledby="titulo-proceso">
+      <section id="proceso" class="seccion seccion-blanca" aria-labelledby="titulo-proceso">
         <div class="contenedor encabezado-seccion">
           <p class="etiqueta-seccion">Cómo trabajo</p>
           <h2 id="titulo-proceso">Un proceso claro desde la primera consulta.</h2>
@@ -406,7 +487,7 @@
       </section>
 
       <!-- BLOG -->
-      <section id="blog" class="seccion seccion-marfil" aria-labelledby="titulo-blog">
+      <section id="blog" class="seccion seccion-crema" aria-labelledby="titulo-blog">
         <div class="contenedor cabecera-blog">
           <div class="encabezado-seccion">
             <p class="etiqueta-seccion">Blog</p>
@@ -442,34 +523,91 @@
           class="contenedor rejilla-blog"
           aria-live="polite"
         ></div>
+
+        <!-- Controles del carrusel: solo aparecen cuando las entradas no
+             caben (móvil y tableta). Sin reproducción automática. -->
+        <div class="contenedor controles-blog" hidden>
+          <button
+            class="control-blog"
+            type="button"
+            data-direccion="-1"
+            aria-controls="entradas-blog"
+            aria-label="Publicación anterior"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <div class="puntos-blog" aria-hidden="true"></div>
+          <button
+            class="control-blog"
+            type="button"
+            data-direccion="1"
+            aria-controls="entradas-blog"
+            aria-label="Publicación siguiente"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="solo-lectores posicion-blog" aria-live="polite"></p>
+        </div>
       </section>
 
-      <!-- CONTACTO (resumen: el formulario está en contacto/) -->
-      <section id="contacto" class="seccion seccion-crema" aria-labelledby="titulo-contacto">
-        <div class="contenedor encabezado-seccion contacto-portada">
-          <p class="etiqueta-seccion">Contacto</p>
-          <h2 id="titulo-contacto">Solicita información o agenda tu cita.</h2>
-          <p class="introduccion-seccion">
-            Si necesitas orientación o quieres concertar una cita, puedes
-            contactar mediante el formulario, teléfono, correo o WhatsApp.
-          </p>
+      <!-- CONTACTO · banda de cierre (el formulario está en contacto/) -->
+      <section id="contacto" class="banda-cierre fondo-organico" aria-labelledby="titulo-contacto">
+        <div class="contenedor banda-cierre-grid">
+          <div class="banda-cierre-texto">
+            <p class="etiqueta-seccion">Contacto</p>
+            <h2 id="titulo-contacto">Solicita información o agenda tu cita.</h2>
+            <p>
+              Si necesitas orientación o quieres concertar una cita, puedes
+              contactar mediante el formulario, teléfono, correo o WhatsApp.
+            </p>
 
-          <div class="acciones-contacto">
-            <a
-              href="https://wa.me/34611959825"
-              class="boton-principal"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-              Escribir por WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
-            </a>
+            <div class="acciones-contacto">
+              <a href="contacto/#formulario" class="boton-principal boton-con-flecha">
+                Solicitar cita
+                <span class="flecha" aria-hidden="true">→</span>
+              </a>
 
-            <a href="contacto/#formulario" class="boton-secundario">
-              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-              Ir al formulario
-            </a>
+              <a
+                href="https://wa.me/34611959825"
+                class="boton-secundario"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                Escribir por WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+
+            <p class="enlace-alternativo">
+              También puedes reservar tu cita en
+              <a href="https://www.doctoralia.es/z/yGJDPR" target="_blank" rel="noopener noreferrer">
+                Doctoralia<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </p>
           </div>
+
+          <ul class="banda-cierre-datos" aria-label="Datos de contacto">
+            <li>
+              <a href="tel:+34611959825">
+                <span class="circulo-icono" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                <span>611 95 98 25</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:rebecaramos.logopeda@gmail.com">
+                <span class="circulo-icono" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+                <span>rebecaramos.logopeda<wbr />@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <span class="circulo-icono" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+              <span>Telde · Las Palmas</span>
+            </li>
+          </ul>
+
+          <svg class="sonrisa-cierre" viewBox="0 0 240 60" aria-hidden="true" focusable="false">
+            <path d="M8 10 Q120 90 232 10" pathLength="1" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+          </svg>
         </div>
       </section>
     </main>
@@ -508,6 +646,12 @@
           <h2 class="titulo-footer">Contacto</h2>
           <ul class="footer-enlaces footer-contacto">
             <li>
+              <a href="tel:+34611959825">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                611 95 98 25
+              </a>
+            </li>
+            <li>
               <a href="mailto:rebecaramos.logopeda@gmail.com">
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                 Email
@@ -525,7 +669,7 @@
             </li>
             <li>
               <a
-                href="https://www.doctoralia.es/rebeca-ramos-carballo/logopeda/santa-brigida"
+                href="https://www.doctoralia.es/z/yGJDPR"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -541,34 +685,6 @@
               >
                 <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                 Instagram<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
-              </a>
-            </li>
-          </ul>
-
-          <ul class="iconos-sociales" aria-label="Redes sociales y contacto">
-            <li>
-              <a
-                href="https://www.instagram.com/comercon_gusto/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram (se abre en una pestaña nueva)"
-              >
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-              </a>
-            </li>
-            <li>
-              <a href="tel:+34611959825" aria-label="Llamar por teléfono">
-                <i class="fa-solid fa-phone" aria-hidden="true"></i>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.doctoralia.es/rebeca-ramos-carballo/logopeda/santa-brigida"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Doctoralia (se abre en una pestaña nueva)"
-              >
-                <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
               </a>
             </li>
           </ul>

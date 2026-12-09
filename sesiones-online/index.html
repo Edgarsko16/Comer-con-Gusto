@@ -77,21 +77,32 @@
             <li><a href="../contacto/">Contacto</a></li>
           </ul>
 
-          <a
-            href="https://www.doctoralia.es/z/yGJDPR"
-            class="boton-principal boton-cita"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pedir cita<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+          <a href="../contacto/#formulario" class="boton-principal boton-cita">
+            Solicitar cita
           </a>
+
+          <!-- Accesos rápidos: solo se muestran dentro del menú móvil -->
+          <ul class="contacto-rapido" aria-label="Contacto rápido">
+            <li>
+              <a href="https://wa.me/34611959825" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+34611959825">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                611 95 98 25
+              </a>
+            </li>
+          </ul>
         </nav>
       </div>
     </header>
 
     <main id="contenido" tabindex="-1">
       <!-- ENTRADA A LA CONSULTA -->
-      <section class="portada-sesion" aria-labelledby="titulo-sesion">
+      <section class="portada-sesion fondo-organico fondo-organico--suave" aria-labelledby="titulo-sesion">
         <div class="contenedor contenido-sesion">
           <p class="etiqueta-seccion">Sesiones online</p>
           <h1 id="titulo-sesion">Tu sesión de logopedia online</h1>
@@ -293,7 +304,7 @@
             </div>
           </div>
 
-          <aside class="tarjeta-llamada" aria-labelledby="titulo-llamada">
+          <aside class="tarjeta-llamada fondo-organico" aria-labelledby="titulo-llamada">
             <h2 id="titulo-llamada" class="titulo-llamada">¿Sigue sin funcionar?</h2>
             <p>Llama a Rebeca y te ayudará.</p>
             <a href="tel:+34611959825" class="boton-principal boton-ancho">
@@ -322,12 +333,14 @@
             </span>
             <div>
               <h2 id="titulo-privacidad" class="titulo-privacidad">Tu consulta es privada</h2>
-              <!-- PENDIENTE: confirmar con Rebeca estos compromisos y enlazar
-                   la política de privacidad cuando exista. -->
+              <!-- D-38: afirmaciones de privacidad bajo la barrera de publicación
+                   hasta que Rebeca las confirme. Enlazar después la política de
+                   privacidad. -->
               <p>
                 Rebeca atiende a cada paciente por separado y la sesión no
                 se graba.
                 Esta web no guarda tus datos cuando entras a la consulta.
+                <mark class="pendiente">[PENDIENTE: Rebeca debe confirmar estos compromisos de privacidad]</mark>
               </p>
             </div>
           </div>
