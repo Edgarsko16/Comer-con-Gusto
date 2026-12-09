@@ -7,7 +7,12 @@
 # Si añades un archivo o carpeta pública nueva en la raíz, añádelo
 # también a la lista de "command".
 # Este archivo tiene prioridad sobre la configuración del panel de Netlify.
+#
+# Barrera legal: si algún archivo publicado contiene "[PENDIENTE", la
+# compilación falla y Netlify mantiene en línea la versión anterior.
+# Así no se publican borradores legales con datos sin completar
+# (aviso-legal/, privacidad/ y el aviso del formulario de contacto/).
 
 [build]
   publish = "dist"
-  command = "rm -rf dist && mkdir dist && cp -R index.html style.css script.js images sesiones-online _redirects dist/"
+  command = "rm -rf dist && mkdir dist && cp -R index.html style.css script.js robots.txt sitemap.xml images contacto sesiones-online aviso-legal privacidad _redirects dist/ && if grep -rIlF '[PENDIENTE' dist; then echo 'ERROR: hay textos marcados como [PENDIENTE]. Completa y revisa los textos legales antes de publicar.'; exit 1; fi"

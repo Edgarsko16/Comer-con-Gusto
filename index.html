@@ -11,6 +11,41 @@
 
     <title>Comer con Gusto | Logopedia especializada en disfagia</title>
 
+    <!-- URL oficial: evita duplicados (con/sin barra, parámetros de campañas) -->
+    <link rel="canonical" href="https://comercongusto.netlify.app/" />
+
+    <!-- Vista previa al compartir (WhatsApp, Facebook, Instagram, LinkedIn…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Comer con Gusto" />
+    <meta property="og:url" content="https://comercongusto.netlify.app/" />
+    <meta property="og:title" content="Comer con Gusto | Logopedia especializada en disfagia" />
+    <meta
+      property="og:description"
+      content="Logopedia especializada en disfagia en Gran Canaria. Evaluación, tratamiento y asesoramiento para una alimentación más segura."
+    />
+    <meta property="og:image" content="https://comercongusto.netlify.app/images/web/og-comer-con-gusto.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Logopeda valorando la deglución de un paciente con la mano apoyada en su cuello, junto al logotipo de Comer con Gusto"
+    />
+
+    <!-- X (Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Comer con Gusto | Logopedia especializada en disfagia" />
+    <meta
+      name="twitter:description"
+      content="Logopedia especializada en disfagia en Gran Canaria. Evaluación, tratamiento y asesoramiento para una alimentación más segura."
+    />
+    <meta name="twitter:image" content="https://comercongusto.netlify.app/images/web/og-comer-con-gusto.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Logopeda valorando la deglución de un paciente con la mano apoyada en su cuello, junto al logotipo de Comer con Gusto"
+    />
+
     <!-- Marca el documento como "con JavaScript" antes de pintar, para que el menú móvil no parpadee -->
     <script>
       document.documentElement.classList.add("js");
@@ -76,12 +111,10 @@
         <nav id="menu-principal" class="navegacion" aria-label="Navegación principal">
           <ul class="enlaces-navegacion">
             <li><a href="#sobre-mi">Sobre mí</a></li>
-            <li><a href="#disfagia">Disfagia</a></li>
             <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#proceso">Proceso</a></li>
             <li><a href="#blog">Blog</a></li>
-            <li><a href="#contacto">Contacto</a></li>
             <li><a href="sesiones-online/">Sesiones online</a></li>
+            <li><a href="contacto/">Contacto</a></li>
           </ul>
 
           <a
@@ -110,13 +143,8 @@
             </p>
 
             <div class="acciones-portada">
-              <a
-                href="https://www.doctoralia.es/z/yGJDPR"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="boton-principal"
-              >
-                Solicitar información<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              <a href="contacto/" class="boton-principal">
+                Solicitar información
               </a>
               <a
                 href="https://wa.me/34611959825"
@@ -416,137 +444,32 @@
         ></div>
       </section>
 
-      <!-- CONTACTO -->
+      <!-- CONTACTO (resumen: el formulario está en contacto/) -->
       <section id="contacto" class="seccion seccion-crema" aria-labelledby="titulo-contacto">
-        <div class="contenedor contacto-grid">
-          <div class="contacto-info">
-            <p class="etiqueta-seccion">Contacto</p>
-            <h2 id="titulo-contacto">Solicita información o agenda tu cita.</h2>
-            <p>
-              Si necesitas orientación o quieres concertar una cita, puedes
-              contactar mediante el formulario, teléfono, correo o WhatsApp.
-            </p>
+        <div class="contenedor encabezado-seccion contacto-portada">
+          <p class="etiqueta-seccion">Contacto</p>
+          <h2 id="titulo-contacto">Solicita información o agenda tu cita.</h2>
+          <p class="introduccion-seccion">
+            Si necesitas orientación o quieres concertar una cita, puedes
+            contactar mediante el formulario, teléfono, correo o WhatsApp.
+          </p>
 
-            <ul class="lista-contacto">
-              <li>
-                <a href="mailto:rebecaramos.logopeda@gmail.com">
-                  <span class="circulo-icono" aria-hidden="true">
-                    <i class="fa-solid fa-envelope"></i>
-                  </span>
-                  <span>rebecaramos.logopeda@gmail.com</span>
-                </a>
-              </li>
+          <div class="acciones-contacto">
+            <a
+              href="https://wa.me/34611959825"
+              class="boton-principal"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Escribir por WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
 
-              <li>
-                <a href="tel:+34611959825">
-                  <span class="circulo-icono" aria-hidden="true">
-                    <i class="fa-solid fa-phone"></i>
-                  </span>
-                  <span>611 95 98 25</span>
-                </a>
-              </li>
-
-              <li>
-                <span class="circulo-icono" aria-hidden="true">
-                  <i class="fa-solid fa-location-dot"></i>
-                </span>
-                <span>Telde · Las Palmas</span>
-              </li>
-            </ul>
-
-            <div class="acciones-contacto">
-              <a
-                href="https://wa.me/34611959825"
-                class="boton-principal"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                Escribir por WhatsApp<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
-              </a>
-
-              <a
-                href="https://www.instagram.com/comercon_gusto/"
-                class="boton-secundario"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                Instagram<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
-              </a>
-            </div>
+            <a href="contacto/#formulario" class="boton-secundario">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              Ir al formulario
+            </a>
           </div>
-
-          <form
-            name="contacto"
-            method="POST"
-            data-netlify="true"
-            data-netlify-honeypot="bot-field"
-            class="formulario-contacto"
-          >
-            <input type="hidden" name="form-name" value="contacto" />
-
-            <p class="campo-oculto">
-              <label>
-                No rellenes este campo:
-                <input name="bot-field" />
-              </label>
-            </p>
-
-            <p class="nota-formulario">Todos los campos son obligatorios.</p>
-
-            <div class="campo-formulario">
-              <label for="nombre">Nombre</label>
-              <input
-                type="text"
-                id="nombre"
-                name="nombre"
-                placeholder="Tu nombre"
-                autocomplete="name"
-                required
-              />
-            </div>
-
-            <div class="campo-formulario">
-              <label for="email">Correo electrónico</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="tu@email.com"
-                autocomplete="email"
-                required
-              />
-            </div>
-
-            <div class="campo-formulario">
-              <label for="mensaje">Mensaje</label>
-              <textarea
-                id="mensaje"
-                name="mensaje"
-                rows="5"
-                maxlength="300"
-                placeholder="Cuéntame brevemente qué necesitas"
-                aria-describedby="contador-mensaje"
-                required
-              ></textarea>
-              <p id="contador-mensaje" class="contador-mensaje">
-                Caracteres: 0/300
-              </p>
-            </div>
-
-            <button type="submit" class="boton-principal">
-              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-              Enviar mensaje
-            </button>
-
-            <p
-              id="mensaje-formulario"
-              class="mensaje-formulario"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </form>
         </div>
       </section>
     </main>
@@ -576,8 +499,8 @@
             <li><a href="#servicios">Servicios</a></li>
             <li><a href="#proceso">Proceso</a></li>
             <li><a href="#blog">Blog</a></li>
-            <li><a href="#contacto">Contacto</a></li>
             <li><a href="sesiones-online/">Sesiones online</a></li>
+            <li><a href="contacto/">Contacto</a></li>
           </ul>
         </nav>
 
@@ -654,6 +577,12 @@
 
       <div class="contenedor footer-copy">
         <p>© 2026 Comer con Gusto · Rebeca Ramos Carballo</p>
+        <nav aria-label="Información legal">
+          <ul class="enlaces-legales">
+            <li><a href="aviso-legal/">Aviso legal</a></li>
+            <li><a href="privacidad/">Política de privacidad</a></li>
+          </ul>
+        </nav>
       </div>
     </footer>
 

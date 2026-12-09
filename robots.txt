@@ -1,0 +1,8 @@
+# Comer con Gusto
+# Se permite el rastreo de todo el sitio. Las páginas que no deben aparecer
+# en buscadores (sesiones online y textos legales) lo indican con
+# <meta name="robots" content="noindex">, que solo funciona si se pueden rastrear.
+User-agent: *
+Allow: /
+
+Sitemap: https://comercongusto.netlify.app/sitemap.xml

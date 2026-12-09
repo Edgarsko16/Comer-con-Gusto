@@ -338,11 +338,13 @@ strong {
 }
 
 .enlaces-navegacion a:hover::after,
-.enlaces-navegacion a[aria-current="true"]::after {
+.enlaces-navegacion a[aria-current="true"]::after,
+.enlaces-navegacion a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 
-.enlaces-navegacion a[aria-current="true"] {
+.enlaces-navegacion a[aria-current="true"],
+.enlaces-navegacion a[aria-current="page"] {
   font-weight: 700;
 }
 
@@ -999,6 +1001,22 @@ strong {
   margin-top: 0;
 }
 
+/* Resumen de contacto en la portada (el formulario está en /contacto/) */
+.contacto-portada .acciones-contacto {
+  margin-top: 32px;
+}
+
+/* Página de contacto: el H1 conserva el tamaño que tenía como H2 */
+.pagina-contacto h1 {
+  font-size: clamp(1.85rem, 1.35rem + 2vw, 2.6rem);
+  margin-bottom: 20px;
+}
+
+/* Destino del enlace «Ir al formulario», por debajo de la cabecera fija */
+.formulario-contacto {
+  scroll-margin-top: calc(var(--altura-cabecera) + 12px);
+}
+
 .formulario-contacto {
   background: var(--blanco);
   border: 1px solid var(--linea);
@@ -1064,6 +1082,49 @@ strong {
 .contador-mensaje.aviso {
   color: var(--coral-oscuro);
   font-weight: 700;
+}
+
+/* Indicación bajo la etiqueta de un campo (texto secundario 4,9:1 sobre blanco) */
+.ayuda-campo {
+  color: var(--texto-secundario);
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+/* Información básica sobre protección de datos, junto al botón de envío */
+.aviso-datos {
+  border-top: 1px solid var(--linea);
+  color: var(--texto-secundario);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  margin-bottom: 22px;
+  padding-top: 18px;
+}
+
+.aviso-datos-titulo {
+  color: var(--azul);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.aviso-datos ul {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.aviso-datos strong {
+  color: var(--azul);
+  font-weight: 600;
+}
+
+.aviso-datos a {
+  color: var(--azul);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .formulario-contacto .boton-principal {
@@ -1190,6 +1251,136 @@ strong {
   font-size: 1rem;
   padding-top: 24px;
   text-align: center;
+}
+
+/* Enlaces a aviso legal y privacidad (objetivo táctil ≥ 32 px) */
+.enlaces-legales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  justify-content: center;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.enlaces-legales a {
+  align-items: center;
+  color: var(--azul);
+  display: inline-flex;
+  font-weight: 600;
+  min-height: 32px;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-underline-offset: 4px;
+}
+
+.enlaces-legales a[aria-current="page"] {
+  text-decoration-thickness: 2px;
+}
+
+/* =====================================================
+   PÁGINAS LEGALES (aviso legal y privacidad)
+   ===================================================== */
+
+.pagina-legal {
+  background: linear-gradient(180deg, var(--blanco) 0%, var(--marfil) 100%);
+  padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 104px);
+}
+
+.contenido-legal {
+  max-width: 820px;
+}
+
+.contenido-legal h1 {
+  margin-bottom: 24px;
+}
+
+.contenido-legal h2 {
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  margin: 48px 0 16px;
+}
+
+.contenido-legal p,
+.contenido-legal li,
+.contenido-legal dd {
+  color: var(--azul);
+}
+
+.contenido-legal p + p {
+  margin-top: 12px;
+}
+
+.contenido-legal ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-left: 1.25em;
+}
+
+.contenido-legal a {
+  color: var(--azul);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-underline-offset: 4px;
+}
+
+/* Datos identificativos: término y valor en dos columnas (una en móvil) */
+.datos-legales {
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.datos-legales > div {
+  border-top: 1px solid var(--linea);
+  display: grid;
+  gap: 4px 24px;
+  grid-template-columns: minmax(160px, 1fr) 2fr;
+  padding: 14px 20px;
+}
+
+.datos-legales > div:first-child {
+  border-top: 0;
+}
+
+.datos-legales dt {
+  color: var(--azul);
+  font-weight: 600;
+}
+
+.datos-legales dd {
+  margin: 0;
+}
+
+/* Aviso de borrador: visible mientras el texto no esté revisado */
+.aviso-borrador {
+  background: var(--arcilla-suave);
+  border-left: 6px solid var(--coral-oscuro);
+  border-radius: var(--radio);
+  color: var(--azul);
+  margin-bottom: 32px;
+  padding: 18px 22px;
+}
+
+.aviso-borrador strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.fecha-legal {
+  color: var(--texto-secundario);
+  margin-top: 48px;
+}
+
+@media (max-width: 640px) {
+  .datos-legales > div {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* =====================================================
