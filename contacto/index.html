@@ -8,6 +8,7 @@
       content="Contacta con Comer con Gusto, logopedia especializada en disfagia en Gran Canaria: formulario, teléfono, correo electrónico y WhatsApp."
     />
     <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex, nofollow" />
 
     <title>Contacto | Comer con Gusto</title>
 
@@ -78,6 +79,7 @@
 
   <body>
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+    <p class="aviso-version-provisional" role="status">Versión provisional · formulario de demostración: no se envía ni guarda información.</p>
 
     <header class="cabecera-principal">
       <div class="contenedor-navegacion">
@@ -150,23 +152,10 @@
 
           <form
             id="formulario"
-            name="contacto"
-            method="POST"
-            data-netlify="true"
-            data-netlify-honeypot="bot-field"
             class="formulario-contacto"
             aria-labelledby="titulo-formulario"
           >
             <h2 id="titulo-formulario" class="titulo-formulario">Formulario de contacto</h2>
-
-            <input type="hidden" name="form-name" value="contacto" />
-
-            <p class="campo-oculto">
-              <label>
-                No rellenes este campo:
-                <input name="bot-field" />
-              </label>
-            </p>
 
             <p class="nota-formulario">Todos los campos son obligatorios.</p>
 
@@ -175,7 +164,6 @@
               <input
                 type="text"
                 id="nombre"
-                name="nombre"
                 placeholder="Tu nombre"
                 autocomplete="name"
                 required
@@ -187,7 +175,6 @@
               <input
                 type="email"
                 id="email"
-                name="email"
                 placeholder="tu@email.com"
                 autocomplete="email"
                 required
@@ -202,7 +189,6 @@
               </p>
               <textarea
                 id="mensaje"
-                name="mensaje"
                 rows="5"
                 maxlength="300"
                 placeholder="Cuéntame brevemente qué necesitas, sin datos médicos"
@@ -224,11 +210,10 @@
               <p class="aviso-datos-titulo">Información básica sobre protección de datos</p>
               <ul>
                 <li><strong>Responsable:</strong> <mark class="pendiente">[PENDIENTE: titular del tratamiento]</mark>.</li>
-                <li><strong>Finalidad:</strong> responder a la consulta que envías con este formulario.</li>
+                <li><strong>Finalidad:</strong> demostración de la interfaz; esta versión no recibe consultas.</li>
                 <li><strong>Base jurídica:</strong> <mark class="pendiente">[PENDIENTE: a determinar por un profesional de protección de datos]</mark>.</li>
                 <li>
-                  <strong>Destinatarios:</strong> los mensajes se reciben a través de
-                  Netlify, proveedor de alojamiento de esta web y del formulario.
+                  <strong>Destinatarios:</strong> el formulario provisional no envía mensajes a Netlify. El proveedor de alojamiento puede tratar datos técnicos de conexión.
                   <mark class="pendiente">[PENDIENTE: confirmar su condición de encargado del tratamiento y las transferencias internacionales]</mark>.
                 </li>
                 <li>
@@ -239,7 +224,7 @@
               </ul>
             </div>
 
-            <button type="submit" class="boton-principal">
+            <button type="submit" class="boton-principal" disabled>
               <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
               Enviar mensaje
             </button>

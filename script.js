@@ -553,8 +553,6 @@ mostrarPublicaciones();
    ===================================================== */
 
 const formulario = document.querySelector(".formulario-contacto");
-const inputNombre = document.querySelector("#nombre");
-const inputEmail = document.querySelector("#email");
 const inputMensaje = document.querySelector("#mensaje");
 const contadorMensaje = document.querySelector("#contador-mensaje");
 
@@ -583,137 +581,21 @@ if (inputMensaje && contadorMensaje) {
 }
 
 /*
- * Controlamos el envío del formulario.
+ * Bloqueamos el envío y dejamos probar el formulario en modo provisional.
  */
-if (
-  formulario &&
-  inputNombre &&
-  inputEmail &&
-  inputMensaje &&
-  mensajeFormulario
-) {
-  formulario.addEventListener("submit", async (evento) => {
-    /*
-     * Evita el envío tradicional y la recarga de la página.
-     */
+if (formulario && mensajeFormulario) {
+  const botonEnviarProvisional = formulario.querySelector('button[type="submit"]');
+  botonEnviarProvisional.disabled = false;
+
+  formulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
-
-    const nombre = inputNombre.value.trim();
-    const email = inputEmail.value.trim();
-    const mensaje = inputMensaje.value.trim();
-
-    const botonEnviar = formulario.querySelector(
-      'button[type="submit"]',
-    );
-
     limpiarResultadoFormulario();
-
-    /*
-     * Comprobamos que ningún campo esté vacío.
-     */
-    if (nombre === "" || email === "" || mensaje === "") {
-      mostrarResultadoFormulario(
-        "Por favor, completa todos los campos.",
-        "error",
-      );
-
-      return;
-    }
-
-    /*
-     * Comprobamos que el correo tenga un formato válido.
-     */
-    if (!inputEmail.validity.valid) {
-      mostrarResultadoFormulario(
-        "Introduce una dirección de correo válida.",
-        "error",
-      );
-
-      return;
-    }
-
-    /*
-     * Comprobamos el límite del mensaje.
-     */
-    if (mensaje.length > limiteCaracteres) {
-      mostrarResultadoFormulario(
-        "El mensaje excede el límite de 300 caracteres.",
-        "error",
-      );
-
-      return;
-    }
-
-    try {
-      /*
-       * Desactivamos el botón mientras se realiza el envío.
-       */
-      botonEnviar.disabled = true;
-      botonEnviar.textContent = "Enviando...";
-
-      /*
-       * Recogemos los datos introducidos en el formulario.
-       */
-      const datosFormulario = new FormData(formulario);
-
-      /*
-       * Enviamos la información a Netlify.
-       */
-      const respuesta = await fetch("/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams(datosFormulario).toString(),
-      });
-
-      /*
-       * Si Netlify responde con un error, saltamos al catch.
-       */
-      if (!respuesta.ok) {
-        throw new Error(
-          `Error en el envío: ${respuesta.status}`,
-        );
-      }
-
-      mostrarResultadoFormulario(
-        "¡Mensaje enviado correctamente! Me pondré en contacto contigo.",
-        "exito",
-      );
-
-      /*
-       * Vaciamos el formulario y reiniciamos el contador.
-       */
-      formulario.reset();
-
-      contadorMensaje.textContent =
-        `Caracteres: 0/${limiteCaracteres}`;
-
-      contadorMensaje.classList.remove("aviso");
-    } catch (error) {
-      console.error(error);
-
-      mostrarResultadoFormulario(
-        "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.",
-        "error",
-      );
-    } finally {
-      /*
-       * Este código se ejecuta tanto si funciona como si falla.
-       */
-      botonEnviar.disabled = false;
-
-      botonEnviar.innerHTML = `
-        <i
-          class="fa-solid fa-paper-plane"
-          aria-hidden="true"
-        ></i>
-        Enviar mensaje
-      `;
-    }
+    mostrarResultadoFormulario(
+      "Modo de prueba: el formulario no envía ni guarda la información introducida.",
+      "error",
+    );
   });
 }
-
 /*
  * Elimina los mensajes anteriores.
  */

@@ -1,7 +1,6 @@
 # Comer con Gusto
-# Se permite el rastreo de todo el sitio. Las páginas que no deben aparecer
-# en buscadores (sesiones online y textos legales) lo indican con
-# <meta name="robots" content="noindex">, que solo funciona si se pueden rastrear.
+# Versión provisional: se permite rastrear para que los buscadores lean
+# el noindex de cada página. No se debe indexar esta versión.
 User-agent: *
 Allow: /
 
