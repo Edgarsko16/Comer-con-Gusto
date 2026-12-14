@@ -955,7 +955,7 @@ strong {
   margin: 0;
 }
 
-.aviso-provisional {
+.aviso-version-provisional {
   align-items: center;
   background: var(--fondo-pendiente);
   border: 1px dashed var(--rojo-pendiente);

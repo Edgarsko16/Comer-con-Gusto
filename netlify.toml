@@ -15,4 +15,4 @@
 
 [build]
   publish = "dist"
-  command = "rm -rf dist && mkdir dist && cp -R index.html style.css script.js robots.txt sitemap.xml images contacto sesiones-online aviso-legal privacidad _redirects dist/ && if grep -rIlF '[PENDIENTE' dist; then echo 'ERROR: hay textos marcados como [PENDIENTE]. Completa y revisa los textos legales antes de publicar.'; exit 1; fi"
+  command = "rm -rf dist && mkdir dist && cp -R index.html style.css script.js robots.txt sitemap.xml images contacto sesiones-online aviso-legal privacidad _redirects dist/ && if [ \"${ALLOW_PENDING_DEPLOY:-false}\" != \"true\" ] && grep -rIlF '[PENDIENTE' dist; then echo 'ERROR: hay textos marcados como [PENDIENTE]. Completa y revisa los textos legales antes de publicar, o activa ALLOW_PENDING_DEPLOY=true solo para la publicación provisional.'; exit 1; fi"
