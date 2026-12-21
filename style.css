@@ -1630,7 +1630,10 @@ mark.pendiente {
 
 .contacto-encabezado { grid-area: encabezado; }
 .formulario-contacto { grid-area: formulario; }
-.contacto-vias { grid-area: vias; }
+.contacto-vias {
+  grid-area: vias;
+  scroll-margin-top: calc(var(--altura-cabecera) + 12px);
+}
 
 .contacto-encabezado > p:not(.etiqueta-seccion) {
   color: var(--texto-secundario);
