@@ -14,6 +14,7 @@
 
     <!-- URL oficial: evita duplicados (con/sin barra, parámetros de campañas) -->
     <link rel="canonical" href="https://comercongusto.netlify.app/contacto/" />
+    <link rel="icon" type="image/svg+xml" href="../images/web/favicon.svg" />
 
     <!-- Vista previa al compartir (WhatsApp, Facebook, Instagram, LinkedIn…) -->
     <meta property="og:type" content="website" />
@@ -157,7 +158,7 @@
           >
             <h2 id="titulo-formulario" class="titulo-formulario">Formulario de contacto</h2>
 
-            <p class="nota-formulario">Todos los campos son obligatorios.</p>
+            <p class="nota-formulario">Campos de muestra deshabilitados durante la versión provisional.</p>
 
             <div class="campo-formulario">
               <label for="nombre">Nombre</label>
@@ -165,8 +166,8 @@
                 type="text"
                 id="nombre"
                 placeholder="Tu nombre"
-                autocomplete="name"
-                required
+                autocomplete="off"
+                disabled
               />
             </div>
 
@@ -176,8 +177,8 @@
                 type="email"
                 id="email"
                 placeholder="tu@email.com"
-                autocomplete="email"
-                required
+                autocomplete="off"
+                disabled
               />
             </div>
 
@@ -193,7 +194,7 @@
                 maxlength="300"
                 placeholder="Cuéntame brevemente qué necesitas, sin datos médicos"
                 aria-describedby="ayuda-mensaje contador-mensaje"
-                required
+                disabled
               ></textarea>
               <p id="contador-mensaje" class="contador-mensaje">
                 Caracteres: 0/300
@@ -264,7 +265,7 @@
                 <span class="circulo-icono" aria-hidden="true">
                   <i class="fa-solid fa-location-dot"></i>
                 </span>
-                <span>Telde · Las Palmas</span>
+                <span>Telde · Gran Canaria</span>
               </li>
             </ul>
 
@@ -282,7 +283,7 @@
 
             <p class="enlace-alternativo">
               También puedes reservar tu cita en
-              <a href="https://www.doctoralia.es/z/yGJDPR" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.doctoralia.es/perfil/rebeca-ramos?saasonly=true" target="_blank" rel="noopener noreferrer">
                 Doctoralia<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
               </a>
             </p>
@@ -356,7 +357,7 @@
             </li>
             <li>
               <a
-                href="https://www.doctoralia.es/z/yGJDPR"
+                href="https://www.doctoralia.es/perfil/rebeca-ramos?saasonly=true"
                 target="_blank"
                 rel="noopener noreferrer"
               >
