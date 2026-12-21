@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Solo páginas indexables. Quedan fuera, por llevar "noindex":
-  sesiones-online/, aviso-legal/ y privacidad/.
-  Si se añade una página pública nueva, inclúyela aquí.
+  URLs previstas para indexación tras aprobar la publicación.
+  Todas las páginas mantienen noindex durante la fase provisional.
+  No enviar a Search Console hasta autorizar la indexación.
+  sesiones-online/, aviso-legal/ y privacidad/ quedan fuera.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>

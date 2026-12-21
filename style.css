@@ -955,7 +955,7 @@ strong {
   margin: 0;
 }
 
-.aviso-provisional {
+.aviso-version-provisional {
   align-items: center;
   background: var(--fondo-pendiente);
   border: 1px dashed var(--rojo-pendiente);
@@ -1630,7 +1630,10 @@ mark.pendiente {
 
 .contacto-encabezado { grid-area: encabezado; }
 .formulario-contacto { grid-area: formulario; }
-.contacto-vias { grid-area: vias; }
+.contacto-vias {
+  grid-area: vias;
+  scroll-margin-top: calc(var(--altura-cabecera) + 12px);
+}
 
 .contacto-encabezado > p:not(.etiqueta-seccion) {
   color: var(--texto-secundario);

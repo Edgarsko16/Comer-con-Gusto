@@ -18,5 +18,5 @@ window.CONFIG_SESIONES = {
    *
    * La reunión se abre siempre en la misma pestaña.
    */
-  urlSala: "https://meet.google.com/ekv-uxom-cbb",
+  urlSala: "",
 };
